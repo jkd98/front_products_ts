@@ -63,7 +63,7 @@ export async function editProduct(data: TProductData, id: TProduct['id']) {
         //console.log(result)
         if (result.success) {
             const url = `${import.meta.env.VITE_API_URL}/api/products/${id}`;
-            const { data } = await axios.put(url, result.output);
+            await axios.put(url, result.output);
             //console.log(data)
         }
     } catch (error) {
